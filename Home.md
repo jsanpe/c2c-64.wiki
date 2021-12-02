@@ -8,7 +8,7 @@ Welcome to the c2c-64 wiki!
 
 The C2C board has been designed so each side of board has a different well-defined purpose. In the picture above you can see the input and output connection sides. On the input side we have video input connections for Composite and S-Video. Both can be populated simultaneously, and the `video source` (described below) can be used to swap between them. On the output side we have the video output connections. Two different types of connectors are provided: 3 RCAs for the three channels (either YPbPr or RGsB) and 1 TRRS 3.5'' minijack. Both carry the exact same signals, but only one should be used at the same time as the outputs are not buffered.
 
-![Buttons and UART pins](images/buttons.png)
+![Buttons and UART pins](https://github.com/jsanpe/c2c-64/raw/master/images/buttons.png)
 
 The C2C board has two additional sides. On the buttons side there are 3 buttons that allow to control different aspects of the C2C:
 - Video Source: Allows to swap between Composite and S-Video inputs. Although both inputs can be connected to different video sources, only one input can be forwarded to the output at a time. When Composite video is selected, there is a Yellow led right next to the button that is switched on. When S-Video is selected, this led is switched off.
