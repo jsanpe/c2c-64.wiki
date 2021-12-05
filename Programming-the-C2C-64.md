@@ -18,5 +18,6 @@ In general, ICSP programming is only needed to burn the fuses and the bootloader
 
 ## UART port
 
-The C2C project uses the MiniCore bootloader in combination with both ATMega328P/PB. The bootloader is executed when the MCU first resets, and given the right signals in the UART port is able to accept a bitstream and flash the MCU with new firmware. 
-##
+The C2C project uses the [MiniCore](https://github.com/MCUdude/MiniCore) bootloader in combination with both ATMega328P/PB. The bootloader is executed when the MCU first resets, and given the right signals in the UART port during the first seconds after reboot, it is able to accept a bitstream and flash the MCU with new firmware. 
+
+Similarly to the ICSP programming method, the repository includes a platform.io project that includes an environment to program the MCU with minimal supervision. For this method to work you will need a FTDI (or similar) USB to Serial dongle able to work at 3.3V. The UART port is accessible on one of the sides of the board, even with the case fully closed. The accessible pins are, from left to right: Gnd, RTS, Rx, Tx. The connection is the same described to access the menu system.
