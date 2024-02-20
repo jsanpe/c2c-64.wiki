@@ -16,7 +16,7 @@ In a nutshell, pins 10 to 13 are connected to Rst, Mosi, Miso and Sck in that or
 
 In general, ICSP programming is only needed to burn the fuses and the bootloader. There is a specific environment in the provided platformio configuration file to this end. Once fuses and bootloader are transferred to the MCU, the recommended procedure to upload a new firmware is through the use of the UART port.
 
-### Use an ESP8266 / ESP32 as ISP (guide written by @ezcGman)
+### Use an ESP8266 / ESP32 as ISP (guide written by [ezcGman](https://github.com/ezcGman))
 Arduino provides a sketch that you can load (basically) onto every device that runs the the Arduino framework, so not only an Arduino DUE, but also the famous Espressif MCUs. You just need to change a few pins, depending on the board you use. You can use whatever "version" of the ESP out there you want (the famous NodeMCUs or D1 Minis, or any other ESP you have with an USB-To-Serial interface connected to it):
 1. Download, install and open Arduino IDE
 2. Open Arduino IDE and navigate to File -> Examples -> ArduinoISP
