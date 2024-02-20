@@ -37,6 +37,7 @@ And to have the wiring a bit more convenient (at least on the NodeMCUs), let's c
 You're done :)
 
 *Note: You can even use other Arduino based MCUs, you just need to set the correct pins. More info here (the article only covers Arduino board, but not the ESP; hence I wrote it down here): https://docs.arduino.cc/built-in-examples/arduino-isp/ArduinoISP/*
+*Note 2: Whatever board you use remember it needs to be a 3.3V board, which excludes for instance the Arduino UNO. Remember to verify the voltage that your board uses before attempting to flash C2C, only 3.3V will work.
 
 
 ## UART port
