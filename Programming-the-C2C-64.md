@@ -16,6 +16,29 @@ In a nutshell, pins 10 to 13 are connected to Rst, Mosi, Miso and Sck in that or
 
 In general, ICSP programming is only needed to burn the fuses and the bootloader. There is a specific environment in the provided platformio configuration file to this end. Once fuses and bootloader are transferred to the MCU, the recommended procedure to upload a new firmware is through the use of the UART port.
 
+### Use an ESP8266 / ESP32 as ISP (guide written by @ezcGman)
+Arduino provides a sketch that you can load (basically) onto every device that runs the the Arduino framework, so not only an Arduino DUE, but also the famous Espressif MCUs. You just need to change a few pins, depending on the board you use. You can use whatever "version" of the ESP out there you want (the famous NodeMCUs or D1 Minis, or any other ESP you have with an USB-To-Serial interface connected to it):
+1. Download, install and open Arduino IDE
+2. Open Arduino IDE and navigate to File -> Examples -> ArduinoISP
+3. *First: The sketch uses the default SPI pins for the board you compile it for, so we don't even need to touch those. But we need to select different pins for the LEDs it's trying to access on the Arduino boards. Those pins are not accessible on an ESP, so the sketch will crash. It doesn't really matter what you change them to, as long as it's an accessible GPIO. But let's do that together:*
+So go and find the macros "LED_HB", "LED_ERR" & "LED_PMODE". Let's change them to 16, 5 & 4.
+And to have the wiring a bit more convenient (at least on the NodeMCUs), let's change the "RESET" macro/pin to 15.
+5. Now, get your ESP, connect it via USB and flash the sketch to it (remember to select the correct board under Tools -> Board!). It should just flash nicely!
+6. Disconnect your ESP from USB again, and hook up the c2c to it (c2c -> ESP):
+    * RST goes to GPIO 15 (or D8)
+    * MOSI goes to GPIO 13 (or D7)
+    * MISO goes to GPIO 12 (or D6)
+    * SCK goes to GPIO 14 (or D5)
+    * GND goes to any GND pin (important, don't forget!)
+7. Re-connect the ESP via USB, power up the c2c (it's advised to NOT do that through the ESP. You can, but the ESP is not designed for that. Rather use an external PSU for the c2c).
+8. Open the c2c repo in VS.Code and make sure you have platformio installed inside VS.Code. Open the "platformio.ini" file and find the `[env:fuses_1R3]`. Change the USB port there (The `-P` option), if necessary (e.g., if you're on Windows change it to whatever COM-Port the ESP is connected to, e.g. "COM4" (all caps letters!).
+9.  Open platformio from the left hand menu. Find the "fuses_1R3" task and run the "Set Fuses" and "Burn Bootloader" under "Platform".
+
+You're done :)
+
+*Note: You can even use other Arduino based MCUs, you just need to set the correct pins. More info here (the article only covers Arduino board, but not the ESP; hence I wrote it down here): https://docs.arduino.cc/built-in-examples/arduino-isp/ArduinoISP/*
+
+
 ## UART port
 
 The C2C project uses the [MiniCore](https://github.com/MCUdude/MiniCore) bootloader in combination with both ATMega328P/PB. The bootloader is executed when the MCU first resets, and given the right signals in the UART port during the first seconds after reboot, it is able to accept a bitstream and flash the MCU with new firmware. 
